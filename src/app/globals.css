@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .glass {
+    @apply bg-white/10 dark:bg-black/20 backdrop-blur-md border border-white/20 dark:border-white/10;
+  }
+}
+
+body {
+  @apply bg-zinc-50 dark:bg-[#121212] text-zinc-900 dark:text-zinc-300 min-h-screen transition-colors duration-300;
+}
+
+/* Light mode specific background override */
+.light body {
+  @apply bg-zinc-50;
+}
