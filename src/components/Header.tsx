@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { Switch } from "@nextui-org/react";
+import { Switch } from "@/components/ui/switch";
 import { MoonIcon, SunIcon } from "lucide-react";
 
 export function Header() {
@@ -21,21 +21,14 @@ export function Header() {
         <h1 className="text-xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-blue-500 dark:from-teal-300 dark:to-blue-300">
           OnePoint
         </h1>
-        <Switch
-          defaultSelected={theme === "dark"}
-          size="lg"
-          color="secondary"
-          thumbIcon={({ isSelected, className }) =>
-            isSelected ? (
-              <MoonIcon className={className} size={16} />
-            ) : (
-              <SunIcon className={className} size={16} />
-            )
-          }
-          onChange={(e) => setTheme(e.target.checked ? "dark" : "light")}
-        >
-          <span className="sr-only">Toggle Theme</span>
-        </Switch>
+        <div className="flex items-center gap-2">
+          <SunIcon size={16} className="text-zinc-500 dark:text-zinc-400" />
+          <Switch
+            checked={theme === "dark"}
+            onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
+          />
+          <MoonIcon size={16} className="text-zinc-500 dark:text-zinc-400" />
+        </div>
       </div>
     </header>
   );

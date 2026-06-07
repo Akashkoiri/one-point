@@ -20,7 +20,13 @@ export function useLinks() {
       try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
-          setLinks(JSON.parse(stored));
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            setLinks(parsed);
+          } else {
+            console.warn("Invalid links data found, resetting.");
+            setLinks([]);
+          }
         }
       } catch (error) {
         console.error('Failed to parse links from localStorage', error);

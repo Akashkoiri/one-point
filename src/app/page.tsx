@@ -4,10 +4,10 @@ import { useLinks, LinkItem } from "@/hooks/useLinks";
 import { Header } from "@/components/Header";
 import { LinkCard } from "@/components/LinkCard";
 import { LinkModal } from "@/components/LinkModal";
-import { Button, Spinner } from "@nextui-org/react";
-import { PlusIcon } from "lucide-react";
+import { PlusIcon, Loader2 } from "lucide-react";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
+import { Button } from "@/components/ui/button";
 
 export default function Home() {
   const { links, addLink, updateLink, deleteLink, isLoaded } = useLinks();
@@ -41,22 +41,20 @@ export default function Home() {
             <h2 className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100">Your Links</h2>
             <p className="text-zinc-500 dark:text-zinc-400 mt-1 text-sm">Manage and access your favorite websites from one point.</p>
           </div>
-          <Button 
-            color="primary" 
-            variant="solid"
-            startContent={<PlusIcon size={18} />}
-            onPress={() => handleOpenModal()}
-            className="font-medium bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900"
+          <Button
+            onClick={() => handleOpenModal()}
+            className="flex-shrink-0 font-medium bg-zinc-900 text-zinc-50 hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
+            <PlusIcon size={18} className="mr-2" />
             Add New Link
           </Button>
         </div>
 
         {!isLoaded ? (
           <div className="flex justify-center items-center h-64">
-            <Spinner size="lg" color="secondary" />
+            <Loader2 className="w-10 h-10 animate-spin text-zinc-400" />
           </div>
-        ) : links.length === 0 ? (
+        ) : !links || links.length === 0 ? (
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

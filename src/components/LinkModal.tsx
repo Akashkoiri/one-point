@@ -1,9 +1,17 @@
 "use client";
 
-import { Modal, ModalContent, ModalHeader, ModalBody, ModalFooter, Button, Input, Spinner } from "@nextui-org/react";
 import { useState, useEffect } from "react";
 import { LinkItem } from "@/hooks/useLinks";
-import { SearchIcon } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 interface LinkModalProps {
   isOpen: boolean;
@@ -72,57 +80,64 @@ export function LinkModal({ isOpen, onOpenChange, onSubmit, editingLink }: LinkM
   };
 
   return (
-    <Modal isOpen={isOpen} onOpenChange={onOpenChange} backdrop="blur" classNames={{
-      base: "glass dark:bg-zinc-900/60",
-      header: "border-b-[1px] border-white/10",
-      footer: "border-t-[1px] border-white/10",
-    }}>
-      <ModalContent>
-        {(onClose) => (
-          <>
-            <ModalHeader className="flex flex-col gap-1 text-xl font-bold">
-              {editingLink ? "Edit Link" : "Add New Link"}
-            </ModalHeader>
-            <ModalBody className="py-6 gap-6 relative">
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+      <DialogContent className="glass dark:bg-zinc-900/90 border-white/20 sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle className="text-xl font-bold">
+            {editingLink ? "Edit Link" : "Add New Link"}
+          </DialogTitle>
+        </DialogHeader>
+        
+        <div className="flex flex-col gap-6 py-4">
+          <div className="flex flex-col gap-2">
+            <label className="text-sm font-medium">URL</label>
+            <div className="relative">
               <Input
-                label="URL"
                 placeholder="https://example.com"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                variant="bordered"
                 type="url"
-                classNames={{ inputWrapper: "border-white/20 dark:border-white/10" }}
-                endContent={isFetching ? <Spinner size="sm" color="secondary" /> : null}
+                className="pr-10 bg-white/50 dark:bg-black/20"
               />
-              <Input
-                label="Title"
-                placeholder="e.g., My Portfolio"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                variant="bordered"
-                classNames={{ inputWrapper: "border-white/20 dark:border-white/10" }}
-              />
-              <Input
-                label="Thumbnail URL"
-                placeholder="https://example.com/image.png"
-                value={thumbnail}
-                onChange={(e) => setThumbnail(e.target.value)}
-                variant="bordered"
-                type="url"
-                classNames={{ inputWrapper: "border-white/20 dark:border-white/10" }}
-              />
-            </ModalBody>
-            <ModalFooter>
-              <Button color="danger" variant="light" onPress={onClose}>
-                Cancel
-              </Button>
-              <Button color="primary" onPress={handleSubmit} className="font-medium bg-zinc-900 text-zinc-50 dark:bg-zinc-100 dark:text-zinc-900">
-                Save Link
-              </Button>
-            </ModalFooter>
-          </>
-        )}
-      </ModalContent>
-    </Modal>
+              {isFetching && (
+                <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                  <Loader2 className="h-4 w-4 animate-spin text-zinc-500" />
+                </div>
+              )}
+            </div>
+          </div>
+          
+          <div className="flex flex-col gap-2">
+            <label className="text-sm font-medium">Title</label>
+            <Input
+              placeholder="e.g., My Portfolio"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className="bg-white/50 dark:bg-black/20"
+            />
+          </div>
+          
+          <div className="flex flex-col gap-2">
+            <label className="text-sm font-medium">Thumbnail URL</label>
+            <Input
+              placeholder="https://example.com/image.png"
+              value={thumbnail}
+              onChange={(e) => setThumbnail(e.target.value)}
+              type="url"
+              className="bg-white/50 dark:bg-black/20"
+            />
+          </div>
+        </div>
+        
+        <DialogFooter className="gap-2 sm:gap-0">
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+            Cancel
+          </Button>
+          <Button onClick={handleSubmit} className="bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200">
+            Save Link
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }
